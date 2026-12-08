@@ -1,87 +1,201 @@
-/* color palette */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #f8f9fa;
-  color: #1a1a1a;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  font-family: Arial, sans-serif;
   margin: 0;
-  padding: 0;
+  background-color: #f4f6f5;
+  color: #222222;
 }
 
-/* Centered Pages */
-header,
-main,
-footer {
-  max-width: 800px;
-  margin: 0 auto;
+/* Header */
+header {
+  background-color: #ffffff;
   padding: 20px;
+  border-bottom: 4px solid #c5a059;
+  text-align: center;
 }
 
-/* Main title */
-h1 {
-  color: #1b4332;
-  font-size: 36px;
-  margin-bottom: 5px;
+header img {
+  width: 130px;
 }
 
-/* Subtitle */
-header p {
-  color: #122e22;
-  margin-top: 0;
+header h1 {
+  color: #1b3b2b;
+  margin: 10px 0 5px 0;
 }
 
-/* Horizontal menu */
+/* Navigation Bar */
+nav {
+  background-color: #1b3b2b;
+}
+
 nav ul {
   list-style-type: none;
-  padding: 12px 15px;
-  margin: 15px 0;
+  margin: 0;
+  padding: 0;
   display: flex;
-  gap: 25px;
-  background-color: #1b4332;
+  flex-wrap: wrap;
 }
 
-/* Menu links */
+nav li {
+  position: relative;
+}
+
 nav a {
-  color: #ffffff;
+  display: block;
+  color: white;
   text-decoration: none;
+  padding: 15px 18px;
   font-weight: bold;
 }
 
 nav a:hover {
-  color: #f8f9fa;
-  text-decoration: underline;
+  background-color: #12281d;
 }
 
-/* section titles */
+/* Level 2 Dropdown Menu */
+.dropdown {
+  display: none;
+  position: absolute;
+  background-color: #12281d;
+  min-width: 180px;
+  z-index: 100;
+}
+
+nav li:hover .dropdown,
+nav li:focus-within .dropdown {
+  display: block;
+}
+
+.dropdown a {
+  font-weight: normal;
+  border-top: 1px solid #2b4c3b;
+}
+
+/* Mobile Menu Button */
+#menu-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-button {
+  display: none;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Main Content Area */
+main {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.section-box {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 5px solid #1b3b2b;
+}
+
 h2 {
-  color: #1b4332;
-  font-size: 26px;
+  color: #1b3b2b;
+  margin-top: 0;
+}
+
+/* Simple Card Grid */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.card {
+  background-color: white;
+  padding: 15px;
+  border-top: 3px solid #c5a059;
+  width: 280px;
+  flex-grow: 1;
+}
+
+/* Simple Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th,
+td {
+  border: 1px solid #cccccc;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #1b3b2b;
+  color: white;
+}
+
+/* Simple Form */
+input,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 12px;
+  border: 1px solid #cccccc;
+}
+
+button {
+  background-color: #1b3b2b;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  background-color: #1b3b2b;
+  color: white;
+  text-align: center;
+  padding: 15px;
   margin-top: 30px;
 }
 
-/* subsection titles */
-h3 {
-  color: #122e22;
-  font-size: 20px;
-  margin-top: 15px;
-  margin-bottom: 5px;
-}
+/* Mobile Screen Rules */
+@media (max-width: 750px) {
+  .menu-button {
+    display: block;
+  }
 
-/* Image Styling */
-img {
-  max-width: 100%;
-  height: auto;
-}
+  nav ul {
+    display: none;
+    flex-direction: column;
+  }
 
-/* footer */
-footer {
-  text-align: center;
-  background-color: #122e22;
-  color: #ffffff;
-  margin-top: 40px;
-}
+  #menu-checkbox:checked + .menu-button + ul {
+    display: flex;
+  }
 
-footer a {
-  color: #ffffff;
-  text-decoration: underline;
+  .dropdown {
+    position: static;
+    display: block;
+    padding-left: 20px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
